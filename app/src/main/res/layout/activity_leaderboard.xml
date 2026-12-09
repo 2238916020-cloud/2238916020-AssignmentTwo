@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    LeaderboardActivity layout - matches Appendix A XML Layout Diagram:
+    - LinearLayout (match_parent, match_parent, vertical, white)
+      - ImageView (match_parent, 0dp, weight=1, src=img_wakamole_text, centerInside)
+      - TextView (match_parent, 0dp, weight=1, gravity=center, textColor=purple,
+                  textAppearance=Headline, "Leaderboard")
+      - LinearLayout (match_parent, 0dp, weight=9, margin=20dp, vertical)
+        - 5 x LinearLayout rows (match_parent, wrap_content, marginTop=10dp, horizontal)
+          - ImageView (id=iv_leaderboard_avatar1..5, 0dp, match_parent, weight=1)
+          - TextView (id=tv_leaderboard_name1..5, 0dp, wrap_content, weight=3, textAppearance=Medium, padding=10dp)
+          - TextView (id=tv_leaderboard_score1..5, 0dp, wrap_content, weight=2, textAppearance=Medium, padding=10dp)
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/white">
+
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:src="@drawable/img_wakamole_text"
+        android:scaleType="centerInside"
+        android:contentDescription="Wack-A-Mole title" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:textColor="@color/purple"
+        android:textAppearance="@style/WamTextHeadline"
+        android:text="Leaderboard" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="9"
+        android:layout_margin="20dp"
+        android:orientation="vertical">
+
+        <!-- Entry 1 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:id="@+id/iv_leaderboard_avatar1"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:scaleType="centerInside"
+                android:contentDescription="Avatar 1" />
+
+            <TextView
+                android:id="@+id/tv_leaderboard_name1"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="3"
+                android:textAppearance="@style/WamTextMedium"
+                android:padding="10dp"
+                android:text="" />
+
+            <TextView
+                android:id="@+id/tv_leaderboard_score1"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="2"
+                android:textAppearance="@style/WamTextMedium"
+                android:padding="10dp"
+                android:text="" />
+
+        </LinearLayout>
+
+        <!-- Entry 2 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:id="@+id/iv_leaderboard_avatar2"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:scaleType="centerInside"
+                android:contentDescription="Avatar 2" />
+
+            <TextView
+                android:id="@+id/tv_leaderboard_name2"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="3"
+                android:textAppearance="@style/WamTextMedium"
+                android:padding="10dp"
+                android:text="" />
+
+            <TextView
+                android:id="@+id/tv_leaderboard_score2"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="2"
+                android:textAppearance="@style/WamTextMedium"
+                android:padding="10dp"
+                android:text="" />
+
+        </LinearLayout>
+
+        <!-- Entry 3 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:id="@+id/iv_leaderboard_avatar3"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:scaleType="centerInside"
+                android:contentDescription="Avatar 3" />
+
+            <TextView
+                android:id="@+id/tv_leaderboard_name3"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="3"
+                android:textAppearance="@style/WamTextMedium"
+                android:padding="10dp"
+                android:text="" />
+
+            <TextView
+                android:id="@+id/tv_leaderboard_score3"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="2"
+                android:textAppearance="@style/WamTextMedium"
+                android:padding="10dp"
+                android:text="" />
+
+        </LinearLayout>
+
+        <!-- Entry 4 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:id="@+id/iv_leaderboard_avatar4"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:scaleType="centerInside"
+                android:contentDescription="Avatar 4" />
+
+            <TextView
+                android:id="@+id/tv_leaderboard_name4"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="3"
+                android:textAppearance="@style/WamTextMedium"
+                android:padding="10dp"
+                android:text="" />
+
+            <TextView
+                android:id="@+id/tv_leaderboard_score4"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="2"
+                android:textAppearance="@style/WamTextMedium"
+                android:padding="10dp"
+                android:text="" />
+
+        </LinearLayout>
+
+        <!-- Entry 5 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:id="@+id/iv_leaderboard_avatar5"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:scaleType="centerInside"
+                android:contentDescription="Avatar 5" />
+
+            <TextView
+                android:id="@+id/tv_leaderboard_name5"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="3"
+                android:textAppearance="@style/WamTextMedium"
+                android:padding="10dp"
+                android:text="" />
+
+            <TextView
+                android:id="@+id/tv_leaderboard_score5"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="2"
+                android:textAppearance="@style/WamTextMedium"
+                android:padding="10dp"
+                android:text="" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</LinearLayout>

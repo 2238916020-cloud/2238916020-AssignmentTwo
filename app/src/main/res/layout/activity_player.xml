@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    PlayerActivity layout - matches Appendix A XML Layout Diagram:
+    - LinearLayout (match_parent, match_parent, vertical, white)
+      - ImageView (match_parent, 0dp, weight=1, src=img_wakamole_text, centerInside)
+      - TextView (id=tv_playerscore, match_parent, 0dp, weight=1, gravity=bottom,
+                  textAlignment=center, textColor=purple, textAppearance=Headline)
+      - LinearLayout (match_parent, 0dp, weight=6, margin=20dp, gravity=center_vertical, vertical)
+        - EditText (id=et_playername, match_parent, wrap_content, textAppearance=Large, hint="Enter name")
+        - TextView (match_parent, wrap_content, textColor=purple, textAppearance=Headline, "Avatar Colour")
+      - LinearLayout (match_parent, 0dp, weight=6, margin=20dp, gravity=center_vertical, vertical)
+        - RadioGroup (id=rg_avatar, match_parent, wrap_content)
+          - 6 RadioButtons (Grey, Blue, Orange, Green, Purple, Pink)
+      - ConstraintLayout (match_parent, 0dp, weight=2, padding=20dp)
+        - Button "Submit" (match_parent, wrap_content, textAppearance=Large, onClick=onclickSubmit)
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/white">
+
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:src="@drawable/img_wakamole_text"
+        android:scaleType="centerInside"
+        android:contentDescription="Wack-A-Mole title" />
+
+    <TextView
+        android:id="@+id/tv_playerscore"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:gravity="bottom|center_horizontal"
+        android:textColor="@color/purple"
+        android:textAppearance="@style/WamTextHeadline"
+        android:text="Score: 0" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="6"
+        android:layout_margin="20dp"
+        android:gravity="center_vertical"
+        android:orientation="vertical">
+
+        <EditText
+            android:id="@+id/et_playername"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textAppearance="@style/WamTextLarge"
+            android:hint="Enter name"
+            android:inputType="textPersonName"
+            android:importantForAutofill="no" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:textColor="@color/purple"
+            android:textAppearance="@style/WamTextHeadline"
+            android:text="Avatar Colour" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="6"
+        android:layout_margin="20dp"
+        android:gravity="center_vertical"
+        android:orientation="vertical">
+
+        <RadioGroup
+            android:id="@+id/rg_avatar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <RadioButton
+                android:id="@+id/rb_grey"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textAppearance="@style/WamTextLarge"
+                android:text="Grey" />
+
+            <RadioButton
+                android:id="@+id/rb_blue"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textAppearance="@style/WamTextLarge"
+                android:text="Blue" />
+
+            <RadioButton
+                android:id="@+id/rb_orange"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textAppearance="@style/WamTextLarge"
+                android:text="Orange" />
+
+            <RadioButton
+                android:id="@+id/rb_green"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textAppearance="@style/WamTextLarge"
+                android:text="Green" />
+
+            <RadioButton
+                android:id="@+id/rb_purple"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textAppearance="@style/WamTextLarge"
+                android:text="Purple" />
+
+            <RadioButton
+                android:id="@+id/rb_pink"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textAppearance="@style/WamTextLarge"
+                android:text="Pink" />
+
+        </RadioGroup>
+
+    </LinearLayout>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="2"
+        android:padding="20dp">
+
+        <Button
+            android:id="@+id/btn_submit"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textAppearance="@style/WamTextLarge"
+            android:text="Submit"
+            android:onClick="onclickSubmit"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</LinearLayout>
