@@ -2,19 +2,7 @@ package com.example.wackamole;
 
 import android.graphics.drawable.Drawable;
 
-/**
- * Player - value object holding a player's name, avatar and score.
- *
- * UML (Appendix D):
- *   Player
- *   - playerName: String
- *   - playerAvatar: Drawable
- *   - playerScore: int
- *   + Player(name, avatar, score)
- *   + getPlayerName(): String
- *   + getPlayerAvatar(): Drawable
- *   + getPlayerScore(): int
- */
+/** Holds a player's name, avatar and score. */
 public class Player {
 
     private final String playerName;

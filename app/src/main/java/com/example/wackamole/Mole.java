@@ -2,20 +2,7 @@ package com.example.wackamole;
 
 import android.widget.ImageView;
 
-/**
- * Mole - represents a single mole hole in the 3x3 game grid.
- *
- * UML (Appendix D):
- *   Mole
- *   - index : int
- *   - imageView : ImageView
- *   - isVisible : boolean
- *   + Mole(index:int, imageView: ImageView)
- *   + getIndex() : int
- *   + getImageView() : ImageView
- *   + isVisible() : boolean
- *   + setVisible(visible:boolean)
- */
+/** Represents a single mole hole in the 3x3 grid. */
 public class Mole {
 
     private final int index;
@@ -34,25 +21,18 @@ public class Mole {
         this.isVisible = false;
     }
 
-    /** @return the grid index of this mole */
     public int getIndex() {
         return index;
     }
 
-    /** @return the ImageView associated with this mole */
     public ImageView getImageView() {
         return imageView;
     }
 
-    /** @return true if the mole is currently visible */
     public boolean isVisible() {
         return isVisible;
     }
 
-    /**
-     * Updates mole visibility state. The ImageView image is changed by GameLogic
-     * which owns the drawable resources; this class tracks the logical state.
-     */
     public void setVisible(boolean visible) {
         this.isVisible = visible;
     }
