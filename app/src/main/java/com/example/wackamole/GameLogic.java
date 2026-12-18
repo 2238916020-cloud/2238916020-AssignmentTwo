@@ -11,36 +11,7 @@ import android.widget.TextView;
 import java.util.ArrayList;
 import java.util.Random;
 
-/**
- * GameLogic - owns all rules and state of a single 30-second round.
- * It uses a Handler for the repeating mole loop and a CountDownTimer for the
- * fixed game duration, as demonstrated in Appendix E (Helpful Code Snippets).
- *
- * UML (Appendix D):
- *   GameLogic
- *   - MOLE_DISPLAY_TIME: long
- *   - GAME_DURATION: long
- *   - currentScore: int
- *   - timeRemaining: int
- *   - currentMoleIndex: int
- *   - moleHandler: Handler
- *   - moleRunnable: Runnable
- *   - gameTimer: CountDownTimer
- *   - random: Random
- *   - moles: ArrayList<Mole>
- *   - scoreTextView: TextView
- *   - timerTextView: TextView
- *   - isGameRunning: boolean
- *   - context: Context
- *   + GameLogic(context:Context, moleViews:ArrayList<ImageView>, scoreText:TextView, timerText:TextView)
- *   + startGame()
- *   + startTimer()
- *   + startMoleLoop()
- *   + stopMoleLoop()
- *   - showMole(index:int)
- *   - hideMole()
- *   - updateScoreText()
- */
+/** Owns the rules and state of a single 30-second round. */
 public class GameLogic {
 
     /** How long a mole stays visible before it disappears (ms). */
@@ -101,7 +72,6 @@ public class GameLogic {
         startMoleLoop();
     }
 
-    /** 30-second CountDownTimer that ticks every second (Appendix E snippet 2). */
     public void startTimer() {
         gameTimer = new CountDownTimer(GAME_DURATION, 1000) {
             @Override
@@ -118,10 +88,7 @@ public class GameLogic {
         }.start();
     }
 
-    /**
-     * Repeating task: hides the previous mole, picks a new random hole and
-     * schedules itself again after MOLE_DISPLAY_TIME (Appendix E snippet 1).
-     */
+    /** Repeatedly shows a mole in a random hole. */
     public void startMoleLoop() {
         moleRunnable = new Runnable() {
             @Override
@@ -174,7 +141,6 @@ public class GameLogic {
         if (isGameRunning && mole.isVisible()) {
             currentScore++;
             updateScoreText();
-            // Use the coloured mole matching the avatar theme for feedback.
             mole.getImageView().setImageResource(R.drawable.img_orange_mole);
             moleHandler.postDelayed(new Runnable() {
                 @Override

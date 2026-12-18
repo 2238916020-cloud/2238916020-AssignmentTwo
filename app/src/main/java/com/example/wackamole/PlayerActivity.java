@@ -12,20 +12,7 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 
-/**
- * PlayerActivity - collects the player's name and chosen avatar colour after
- * a round finishes, then stores the result in the shared Leaderboard.
- *
- * UML (Appendix D):
- *   PlayerActivity
- *   - tv_playerscore : TextView
- *   - et_playername : EditText
- *   - rg_avatar : RadioGroup
- *   - finalScore : int
- *   - leaderboardInstance : Leaderboard
- *   + onCreate(savedInstanceState: Bundle)
- *   + onclickSubmit(view: View)
- */
+/** Collects the player's name and avatar after a round, then saves the score. */
 public class PlayerActivity extends AppCompatActivity {
 
     private TextView tvPlayerScore;
@@ -51,11 +38,6 @@ public class PlayerActivity extends AppCompatActivity {
         tvPlayerScore.setText("Score: " + finalScore);
     }
 
-    /**
-     * Handles the "Submit" button click (android:onClick="onclickSubmit").
-     * Builds a Player from the entered name and selected avatar, adds them to
-     * the leaderboard, and opens LeaderboardActivity.
-     */
     public void onclickSubmit(View view) {
         String name = etPlayerName.getText().toString().trim();
         if (name.isEmpty()) {
@@ -79,7 +61,6 @@ public class PlayerActivity extends AppCompatActivity {
         finish();
     }
 
-    /** Maps the selected radio button to the matching coloured-mole drawable. */
     private int getAvatarResource(int checkedId) {
         if (checkedId == R.id.rb_grey) {
             return R.drawable.img_grey_mole;

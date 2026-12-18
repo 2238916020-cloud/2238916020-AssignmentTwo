@@ -8,12 +8,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import java.util.ArrayList;
 
-/**
- * LeaderboardActivity - renders the top five players held by the Singleton
- * Leaderboard into the five pre-defined rows of activity_leaderboard.xml.
- *
- * UML (Appendix D): LeaderboardActivity + onCreate(savedInstanceState: Bundle)
- */
+/** Displays the top five scores from the Leaderboard. */
 public class LeaderboardActivity extends AppCompatActivity {
 
     @Override
@@ -41,7 +36,6 @@ public class LeaderboardActivity extends AppCompatActivity {
                 nameView.setText(player.getPlayerName() + " scored:");
                 scoreView.setText(String.valueOf(player.getPlayerScore()));
             } else {
-                // Leave empty rows blank (matches the screenshot with < 5 scores).
                 avatarView.setImageDrawable(null);
                 nameView.setText("");
                 scoreView.setText("");
