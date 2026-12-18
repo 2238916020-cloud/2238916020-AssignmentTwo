@@ -1,16 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-    LeaderboardActivity layout - matches Appendix A XML Layout Diagram:
-    - LinearLayout (match_parent, match_parent, vertical, white)
-      - ImageView (match_parent, 0dp, weight=1, src=img_wakamole_text, centerInside)
-      - TextView (match_parent, 0dp, weight=1, gravity=center, textColor=purple,
-                  textAppearance=Headline, "Leaderboard")
-      - LinearLayout (match_parent, 0dp, weight=9, margin=20dp, vertical)
-        - 5 x LinearLayout rows (match_parent, wrap_content, marginTop=10dp, horizontal)
-          - ImageView (id=iv_leaderboard_avatar1..5, 0dp, match_parent, weight=1)
-          - TextView (id=tv_leaderboard_name1..5, 0dp, wrap_content, weight=3, textAppearance=Medium, padding=10dp)
-          - TextView (id=tv_leaderboard_score1..5, 0dp, wrap_content, weight=2, textAppearance=Medium, padding=10dp)
--->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
