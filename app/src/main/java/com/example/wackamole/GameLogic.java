@@ -137,15 +137,21 @@ public class GameLogic {
     }
 
     /** Called when a hole is tapped: scores only if a mole is currently up. */
-    private void onMoleTapped(Mole mole) {
+    private void onMoleTapped(final Mole mole) {
         if (isGameRunning && mole.isVisible()) {
+            // Claim the hit immediately so rapid taps on the same hole cannot score twice.
+            mole.setVisible(false);
+            if (mole.getIndex() == currentMoleIndex) {
+                currentMoleIndex = -1;
+            }
             currentScore++;
             updateScoreText();
             mole.getImageView().setImageResource(R.drawable.img_orange_mole);
+            // Only restore this hole's image; never hide whatever mole appeared later.
             moleHandler.postDelayed(new Runnable() {
                 @Override
                 public void run() {
-                    hideMole();
+                    mole.getImageView().setImageResource(R.drawable.img_without_mole);
                 }
             }, 200);
         }
